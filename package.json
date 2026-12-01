@@ -5,7 +5,7 @@
   "type": "module",
   "packageManager": "pnpm@10.34.5",
   "engines": {
-    "node": ">=22.14 <23"
+    "node": "26.x"
   },
   "scripts": {
     "build": "pnpm run build:frontend",
@@ -28,7 +28,7 @@
     "@electric-sql/pglite": "0.5.8",
     "@eslint/js": "^10.0.1",
     "@types/emscripten": "1.41.6",
-    "@types/node": "^22.20.2",
+    "@types/node": "^26.6.11",
     "esbuild": "^0.28.2",
     "eslint": "^10.10.0",
     "globals": "^17.12.0",

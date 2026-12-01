@@ -8,7 +8,7 @@ La collecte complète du matériel passe par le collecteur local lancé volontai
 
 ## Démarrage développeur
 
-Prérequis : Node.js 22, pnpm 10.34.5, Deno 2, Python 3.12+ et la CLI Supabase pour les opérations cloud.
+Prérequis : Node.js 26 LTS, pnpm 10.34.5, Deno 2, Python 3.12+ et la CLI Supabase pour les opérations cloud. Vercel et les workflows GitHub Actions lisent la version de Node.js dans `package.json`.
 
 ```powershell
 git clone https://github.com/spacefoot-citizen/pc_inventory_2.0.git

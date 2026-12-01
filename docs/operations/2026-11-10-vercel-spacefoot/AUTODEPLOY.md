@@ -6,7 +6,7 @@ Le projet Vercel `parceo` de l’équipe `spacefoot1` est connecté au seul dép
 
 - Branche de production unique : `main`.
 - Domaine de production : https://parceo.piqa.fr.
-- Node 22.x et pnpm 10.34.5, dépendances installées avec `pnpm install --frozen-lockfile`.
+- Node.js 26 LTS et pnpm 10.34.5. Vercel et GitHub Actions lisent la version de Node.js dans `package.json`. Les dépendances sont installées avec `pnpm install --frozen-lockfile`.
 - Commande : `pnpm run build:vercel`. Elle exécute lint, typecheck, 99 tests frontend/packaging, construit le frontend puis publie uniquement `dist/vercel-site`.
 - Le workflow GitHub Quality complet s’exécute également sur cette branche. Il ne déploie pas de schéma Supabase.
 - Les trois URL publiques API/script/manifeste sont configurées dans les variables Vercel de production et restent identiques à la migration validée.
@@ -26,7 +26,7 @@ La protection de `main` s’applique aussi aux administrateurs : les pushes dire
 
 ## Validation initiale
 
-Le build local passe : 99 tests, lint et typecheck. Le paquet reconstruit avec les variables de production correspond aux 61 fichiers de la version déjà en ligne. Le push `4c4581a` a déclenché le déploiement Git natif `dpl_E57xEgCZPFggNtRTDaErf6ZBQdiH`, READY en staging de production. Les 99 tests passent également sur Vercel ; health, configuration publique et manifeste 0.1.57 sont accessibles. Le champ engines est limité à Node 22 pour éviter que Vercel choisisse Node 24 malgré le réglage 22.x du projet.
+Lors de la migration initiale sous Node.js 22, le build local et Vercel passaient les 99 tests, le lint et le typecheck. Le paquet reconstruit avec les variables de production correspondait aux 61 fichiers de la version déjà en ligne. Le push `4c4581a` a déclenché le déploiement Git natif `dpl_E57xEgCZPFggNtRTDaErf6ZBQdiH`. Les fichiers de contrôle, la configuration publique et le manifeste 0.1.57 étaient accessibles.
 
 L’affectation automatique des domaines est activée pour les prochaines publications de cette branche. Tout push réussi produit un nouveau déploiement de production et met à jour `parceo.piqa.fr` sans promotion manuelle. Le dernier déploiement réussi reste servi si un build échoue.
 
